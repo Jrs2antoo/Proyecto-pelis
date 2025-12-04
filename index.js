@@ -37,6 +37,11 @@ function lanzaDetalles(id)
     fetch("https://www.omdbapi.com/?i=" + id + "&apikey=ea2bc7f8")
     .then(response=> response.json())
     .then(data =>{
+    const poster = document.getElementById("detalle-poster");
+
+    poster.onerror = () => poster.src = './img/error.jpg';
+    poster.src = data.Poster;
+
     document.getElementById("detalle-poster").src = data.Poster;
     document.getElementById("detalle-titulo").textContent = data.Title;
     document.getElementById("detalle-year").textContent = data.Year;
