@@ -9,7 +9,9 @@
 <body>
     <h1>Cartelera</h1>
 
-    <p id="intro">Aquí podrás encontrar cualquier pelicula o serie que tengas en mente! <br> Solo deberas de buscarla</p>
+    <button id="btn-favoritos">Favoritos</button>
+
+    <p id="intro">Aquí podrás encontrar cualquier pelicula o serie que tengas en mente! <br> Solo deberás de buscarla</p>
 
     <div class="buscador">
         <form id="form-busqueda">
@@ -39,10 +41,14 @@
         </form>
     </div>
 
+    
+
+
     <div id="peliculas"></div>
 
     <div id="detalle-overlay" class="overlay oculto">
         <div class="detalle-card">
+            <button id="btn-toggle-fav">★</button>
             <button id="cerrar-detalle" class="btn-cerrar">✕</button>
 
             <div class="detalle-img">
@@ -56,9 +62,7 @@
                 <p><span class="detalle-label">Duración:</span> <span id="detalle-runtime"></span></p>
                 <p><span class="detalle-label">Género:</span> <span id="detalle-genre"></span></p>
                 <p><span class="detalle-label">Director:</span> <span id="detalle-director"></span></p>
-                <p><span class="detalle-label">IMDb:</span> <span id="detalle-rating"></span></p>
-                <p><span class="detalle-label">Actores:</span> <span id="detalle-actores"></span></p>
-
+                <ul id="detalle-ratings"></ul>
                 <p><span class="detalle-label">Actores:</span> <span id="detalle-actores"></span></p>
                 <p class="detalle-plot" id="detalle-plot"></p>
 
@@ -66,6 +70,21 @@
             </div>
         </div>
     </div>
+
+    <div id="favoritos-overlay" class="overlay oculto">
+        <div class="detalle-card" id="favoritos-card" style="position:relative;">
+            <button id="cerrar-favoritos" class="btn-cerrar">✕</button>
+
+            <div class="detalle-info" style="width:100%;">
+                <h2 style="margin-bottom:15px;">Mis Favoritos</h2>
+
+                <div id="lista-favoritos"
+                    style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:20px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <script src="./index.js"></script>
 </body>

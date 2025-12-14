@@ -138,7 +138,7 @@ h1 {
         rgba(0,0,0,0.75),
         rgba(0,0,0,0.75)
     ),
-    url("../img/shenron.jpg");  /* <-- aquí tu ruta */
+    url("../img/shenron.jpg");  
     background-size: cover;
     background-position: center;
     z-index: 999;
@@ -339,7 +339,7 @@ h1 {
     color: #e8ebef;
     font-size: 14px;
 
-    border-left: 3px solid #ffcc00; /* color dorado acorde al detalle */
+    border-left: 3px solid #ffcc00; 
     text-shadow: 0 1px 3px rgba(0,0,0,0.35);
 
     transition: transform 0.2s ease, background 0.2s ease;
@@ -348,4 +348,70 @@ h1 {
 #detalle-ratings li:hover {
     background: rgba(255, 255, 255, 0.18);
     transform: translateX(6px);
+}
+
+/* ===== Botón abrir favoritos ===== */
+#btn-favoritos {
+    display: block;
+    margin: 0 auto 20px;
+    padding: 10px 22px;
+    font-size: 16px;
+    color: white;
+    background: #c7ab1f;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+#btn-favoritos:hover {
+    transform: scale(1.05);
+    background: #e6c63d;
+}
+
+/* ===== Modal FAVORITOS ===== */
+#btn-toggle-fav.fav-activo {
+    color: #ffcc00; /* amarillo dorado */
+    text-shadow: 0 0 8px rgba(255, 220, 0, 0.6);
+}
+
+
+/* ===== Modal de favoritos ===== */
+#favoritos-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.78);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+}
+
+#favoritos-card {
+    max-width: 900px;
+}
+
+/* Imágenes dentro del modal favoritos */
+#lista-favoritos img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#lista-favoritos p {
+    text-align: center;
+    margin-top: 6px;
+    font-weight: bold;
+}
+
+#btn-toggle-fav {
+    position: absolute;
+    top: 10px;
+    right: 45px; /* mueve la estrella al lado de la X */
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
 }
